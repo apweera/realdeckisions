@@ -1,0 +1,88 @@
+.wyr-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-top: 1px solid rgba(15, 26, 23, 0.06);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  box-shadow: 0 -4px 24px rgba(15, 26, 23, 0.04);
+  font-family:
+    system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.wyr-nav__list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 6px 8px;
+  max-width: 480px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.wyr-nav__item {
+  display: flex;
+}
+
+.wyr-nav__btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  position: relative;
+  padding: 10px 6px 8px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #6b7a75;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 14px;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    transform 120ms ease;
+}
+
+.wyr-nav__btn:hover {
+  background: rgba(78, 203, 160, 0.08);
+  color: #2fae83;
+}
+
+.wyr-nav__btn:active {
+  transform: scale(0.96);
+}
+
+.wyr-nav__btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(78, 203, 160, 0.3);
+}
+
+.wyr-nav__btn--active {
+  color: #2fae83;
+}
+
+.wyr-nav__label {
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* Small active-dot indicator above the active icon */
+.wyr-nav__btn--active::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #2fae83;
+}

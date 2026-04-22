@@ -1,0 +1,236 @@
+/* Submit screen styles. Relies on the base vars from Home.css. */
+
+.wyr-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #fff;
+  border: 1px solid rgba(15, 26, 23, 0.05);
+  border-radius: 24px;
+  padding: 20px 18px 22px;
+  box-shadow:
+    0 1px 2px rgba(15, 26, 23, 0.04),
+    0 12px 32px rgba(15, 26, 23, 0.06);
+}
+
+.wyr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.wyr-field__label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.wyr-field__optional {
+  color: #a8b2af;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.wyr-field__hint {
+  align-self: flex-end;
+  font-size: 12px;
+  color: #a8b2af;
+  font-variant-numeric: tabular-nums;
+}
+
+.wyr-input {
+  appearance: none;
+  width: 100%;
+  border: 1.5px solid rgba(15, 26, 23, 0.1);
+  background: #fafbfb;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.wyr-input:hover {
+  border-color: rgba(15, 26, 23, 0.18);
+}
+
+.wyr-input:focus,
+.wyr-input:focus-visible {
+  outline: none;
+  background: #fff;
+  border-color: var(--mint);
+  box-shadow: 0 0 0 4px rgba(78, 203, 160, 0.2);
+}
+
+.wyr-input::placeholder {
+  color: #a8b2af;
+}
+
+.wyr-input--textarea {
+  resize: vertical;
+  min-height: 64px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.wyr-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.wyr-input-wrap__tag {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.wyr-input--withtag {
+  padding-left: 48px;
+}
+
+.wyr-form__error {
+  margin: 0;
+  background: #fff0ee;
+  color: #9b2f26;
+  border: 1px solid #f7cec9;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+/* Primary / ghost buttons reused by success state too */
+.wyr-btn-primary {
+  appearance: none;
+  border: none;
+  background: var(--mint);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(78, 203, 160, 0.32);
+  transition:
+    transform 120ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+}
+
+.wyr-btn-primary:hover:not(:disabled) {
+  background: var(--mint-dark);
+}
+.wyr-btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.wyr-btn-primary:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 4px rgba(78, 203, 160, 0.35),
+    0 8px 20px rgba(78, 203, 160, 0.32);
+}
+.wyr-btn-primary:disabled {
+  background: #cfd6d3;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.wyr-btn-ghost {
+  appearance: none;
+  background: transparent;
+  color: var(--mint-dark);
+  border: 1.5px solid var(--mint);
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 120ms ease;
+}
+
+.wyr-btn-ghost:hover {
+  background: var(--mint-soft);
+}
+.wyr-btn-ghost:active {
+  transform: scale(0.98);
+}
+
+.wyr-submit__btn {
+  margin-top: 4px;
+  width: 100%;
+}
+
+/* Success state */
+.wyr-submit__success {
+  gap: 14px;
+  padding: 32px 22px;
+}
+
+.wyr-submit__check {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #fff;
+  font-size: 34px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(78, 203, 160, 0.35);
+  animation: wyr-pop 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes wyr-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.wyr-submit__success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+@media (min-width: 640px) {
+  .wyr-form {
+    padding: 26px 24px 28px;
+  }
+}

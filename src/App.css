@@ -1,0 +1,17 @@
+/* Reset the Vite boilerplate #root sizing — the app is mobile-first and
+   each screen manages its own max-width via `.wyr-root`. */
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border: none;
+  text-align: left;
+  min-height: 100svh;
+  display: block;
+}
+
+.wyr-app {
+  display: block;
+  min-height: 100svh;
+  background: #fff;
+}
